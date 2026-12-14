@@ -1,16 +1,37 @@
 {
   "name": "@botgate/sdk",
-  "version": "1.0.1",
-  "description": "SDK oficial do BotGate para integrar configurações de servidor no seu bot.",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "version": "1.4.0",
+  "description": "SDK oficial da BotGate: lê as configurações do Dashboard (prefixo, boas-vindas, saída e logs) e monta as mensagens prontas para o seu bot",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
+  "sideEffects": false,
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "prepublishOnly": "npm run build"
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test \"test/**/*.test.*\"",
+    "prepublishOnly": "npm run typecheck && npm test"
   },
   "keywords": [
     "discord",
@@ -18,15 +39,27 @@
     "botgate",
     "sdk",
     "config",
-    "dashboard"
+    "dashboard",
+    "welcome",
+    "logs",
+    "embed"
   ],
-  "author": "BotGate",
+  "author": "BotGate Team",
   "license": "MIT",
-  "dependencies": {
-    "axios": "^1.6.0"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nathan-lucca/botgate-sdk.git"
   },
+  "bugs": {
+    "url": "https://github.com/nathan-lucca/botgate-sdk/issues"
+  },
+  "homepage": "https://docs.botgate.com.br/docs/sdk/settings-sdk",
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "typescript": "^5.0.0"
+    "@types/node": "^22.10.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
